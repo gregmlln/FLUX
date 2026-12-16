@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FLUX 3.2</title><style>*{box-sizing:border-box}html,body,#f32full,#f32full button{touch-action:manipulation}body{margin:0;background:#000;line-height:1.5}button{font-family:inherit;line-height:inherit}main{max-width:420px;margin:0 auto;padding:5px}</style></head><body><main><div id="f32full" style="background:#080d18;border:1px solid #26364d;border-radius:18px;padding:14px;color:white;font-family:system-ui">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FLUX 3.2.3</title><style>*{box-sizing:border-box}html,body,#f32full,#f32full *{touch-action:pan-y}body{margin:0;background:#000;line-height:1.5}button{font-family:inherit;line-height:inherit}main{max-width:420px;margin:0 auto;padding:5px}</style></head><body><main><div id="f32full" style="background:#080d18;border:1px solid #26364d;border-radius:18px;padding:14px;color:white;font-family:system-ui">
 <style>
 #f32full small{display:block;color:#8ba3bf;font-size:10px}
 #f32full .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
 #f32full .stat{background:#111d30;border:1px solid #293c55;border-radius:10px;padding:8px 4px;text-align:center}
 #f32full .stat strong{font-size:19px}
-#f32full canvas{display:block;width:100%;height:auto;border-radius:13px;touch-action:manipulation}
+#f32full canvas{display:block;width:100%;height:auto;border-radius:13px;touch-action:pan-y}
 #f32full button{font-weight:800;font-size:12px;border-radius:10px;padding:12px 8px;background:#17263b;color:#e5f5ff;border:1px solid #314761}
 #f32full button.primary{background:#36dff5;color:#06121d}
 #f32full button.active{border-color:#45e6fa;background:#123347}
@@ -19,11 +19,11 @@
 #f32full .recordglow{animation:f32glow 1.6s ease-in-out infinite alternate}
 @keyframes f32glow{from{filter:drop-shadow(0 0 4px #ffb742);transform:scale(1)}to{filter:drop-shadow(0 0 16px #ffb742);transform:scale(1.08)}}
 </style>
-<div style="display:flex;justify-content:space-between;align-items:center"><div><small style="letter-spacing:3px;color:#42eaff">ORBIT SURVIVAL</small><b style="font-size:30px;letter-spacing:3px">FLUX <span style="color:#42eaff">3.2</span></b></div><small style="text-align:right">TWO ORBITS<br>ONE SURVIVAL</small></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><div><small style="letter-spacing:3px;color:#42eaff">ORBIT SURVIVAL</small><b style="font-size:30px;letter-spacing:3px">FLUX <span style="color:#42eaff">3.2.3</span></b></div><small style="text-align:right">TWO ORBITS<br>ONE SURVIVAL</small></div>
 <div class="stats"><div class="stat"><small>SCORE</small><strong id="score">0</strong></div><div class="stat"><small>BEST</small><strong id="best">0</strong></div><div class="stat"><small>ENERGY</small><strong id="energy">0</strong></div><div class="stat"><small>COMBO</small><strong id="combo">x1</strong></div></div>
 <canvas id="arena" width="360" height="440"></canvas>
 <div id="results" style="display:none;background:radial-gradient(ellipse at top,#192e43,#080d18 75%);border:1px solid #293c55;border-radius:13px;padding:18px;text-align:center">
-<small style="letter-spacing:4px;color:#42eaff">F L U X &nbsp; 3.2</small>
+<small style="letter-spacing:4px;color:#42eaff">F L U X &nbsp; 3.2.3</small>
 <div id="recordicon" style="font-size:44px;margin-top:16px">♛</div>
 <div id="resulttitle" style="font-size:13px;font-weight:800;letter-spacing:2px"></div>
 <div id="finalscore" style="font-size:56px;font-weight:900;letter-spacing:2px;margin-top:5px">0</div>
@@ -204,5 +204,31 @@ score+=dt*10*combo/1.5;$('score').textContent=Math.floor(score);$('time').textCo
 $('start').onclick=reset;$('again').onclick=reset;$('switch').onclick=switchLane;cv.addEventListener('pointerdown',switchLane);
 $('pause').onclick=()=>{if(running){running=false;paused=true;cancelAnimationFrame(raf);$('pause').textContent='RESUME';$('status').textContent='Run paused.';draw()}else if(paused){unlockAudio();paused=false;running=true;last=0;$('pause').textContent='PAUSE';raf=requestAnimationFrame(loop)}};
 $('best').textContent=best;$('energy').textContent=energy;updateSkins();draw();requestAnimationFrame(animateCollection)
+})();
+</script><script>
+// Suppress native zoom on stationary taps, not vertical swipes.
+(function(){
+ const game=document.getElementById('f32full');
+ let start=null;
+ game.addEventListener('touchstart',function(e){
+   start=e.touches.length===1?{id:e.touches[0].identifier,x:e.touches[0].clientX,y:e.touches[0].clientY,moved:false}:null;
+ },{passive:true});
+ game.addEventListener('touchmove',function(e){
+   if(!start)return;
+   const t=e.touches[0];
+   if(e.touches.length!==1 || t.identifier!==start.id || Math.hypot(t.clientX-start.x,t.clientY-start.y)>8)start.moved=true;
+ },{passive:true});
+ game.addEventListener('touchcancel',function(){start=null;},{passive:true});
+ game.addEventListener('touchend',function(e){
+   const s=start;start=null;
+   if(!s || s.moved || e.touches.length || e.changedTouches.length!==1)return;
+   const t=e.changedTouches[0];
+   if(t.identifier!==s.id || Math.hypot(t.clientX-s.x,t.clientY-s.y)>8)return;
+   const button=e.target.closest('button');
+   if(e.cancelable){e.preventDefault();if(button && !button.disabled)button.click();}
+ },{passive:false});
+ game.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});
+ game.addEventListener('gesturestart',function(e){e.preventDefault();},{passive:false});
+ game.addEventListener('gesturechange',function(e){e.preventDefault();},{passive:false});
 })();
 </script></body></html>

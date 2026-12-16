@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FLUX 4.0</title><style>*{box-sizing:border-box}html,body,#f32full,#f32full *{touch-action:pan-y}body{margin:0;background:#000;line-height:1.5}button{font-family:inherit;line-height:inherit}main{max-width:420px;margin:0 auto;padding:5px}</style></head><body><main><div id="f32full" style="background:#080d18;border:1px solid #26364d;border-radius:18px;padding:14px;color:white;font-family:system-ui">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FLUX 4.0.1</title><style>*{box-sizing:border-box}html,body,#f32full,#f32full *{touch-action:pan-y}body{margin:0;background:#000;line-height:1.5}button{font-family:inherit;line-height:inherit}main{max-width:420px;margin:0 auto;padding:5px}</style></head><body><main><div id="f32full" style="background:#080d18;border:1px solid #26364d;border-radius:18px;padding:14px;color:white;font-family:system-ui">
 <style>
 #f32full small{display:block;color:#8ba3bf;font-size:10px}
 #f32full .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
@@ -19,11 +19,11 @@
 #f32full .recordglow{animation:f32glow 1.6s ease-in-out infinite alternate}
 @keyframes f32glow{from{filter:drop-shadow(0 0 4px #ffb742);transform:scale(1)}to{filter:drop-shadow(0 0 16px #ffb742);transform:scale(1.08)}}
 </style>
-<div style="display:flex;justify-content:space-between;align-items:center"><div><small style="letter-spacing:3px;color:#42eaff">ORBIT SURVIVAL</small><b style="font-size:30px;letter-spacing:3px">FLUX <span style="color:#42eaff">4.0</span></b></div><small style="text-align:right">TWO ORBITS<br>ONE SURVIVAL</small></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><div><small style="letter-spacing:3px;color:#42eaff">ORBIT SURVIVAL</small><b style="font-size:30px;letter-spacing:3px">FLUX <span style="color:#42eaff">4.0.1</span></b></div><small style="text-align:right">TWO ORBITS<br>ONE SURVIVAL</small></div>
 <div class="stats"><div class="stat"><small>SCORE</small><strong id="score">0</strong></div><div class="stat"><small>BEST</small><strong id="best">0</strong></div><div class="stat"><small>ENERGY</small><strong id="energy">0</strong></div><div class="stat"><small>COMBO</small><strong id="combo">x1</strong></div></div>
 <canvas id="arena" width="360" height="440"></canvas>
 <div id="results" style="display:none;background:radial-gradient(ellipse at top,#192e43,#080d18 75%);border:1px solid #293c55;border-radius:13px;padding:18px;text-align:center">
-<small style="letter-spacing:4px;color:#42eaff">F L U X &nbsp; 4.0</small>
+<small style="letter-spacing:4px;color:#42eaff">F L U X &nbsp; 4.0.1</small>
 <div id="recordicon" style="font-size:44px;margin-top:16px">♛</div>
 <div id="resulttitle" style="font-size:13px;font-weight:800;letter-spacing:2px"></div>
 <div id="finalscore" style="font-size:56px;font-weight:900;letter-spacing:2px;margin-top:5px">0</div>
@@ -131,8 +131,8 @@ if(i===10)for(let j=0;j<12;j++){let a=j*2.4+t*.25,d=2+j%4*2.5;circle(g,Math.cos(
 g.restore();if(i===10){g.save();g.rotate(-.55+t*.25);g.beginPath();g.ellipse(0,0,19,5,0,0,Math.PI);g.strokeStyle='#c68aff';g.lineWidth=1.6;g.stroke();g.restore()}g.restore()
 }
 const cards=[];
-[0,5,6,7,8].forEach(i=>{let b=row.children[3]||document.createElement('button');b.style.padding='10px 2px';b.style.fontSize='10px';b.innerHTML=`<span class="swatch" style="--orb:${skins[i][1]}"></span>${skins[i][0]}`;b.onclick=()=>{equip(i);closePreview()};$('colors').appendChild(b);cards.push({i,b})});
-premium.forEach(i=>{let b=row.children[3]||document.createElement('button');b.className='premium';let c=document.createElement('canvas');c.width=96;c.height=82;b.appendChild(c);let n=document.createElement('b');n.style.fontSize='11px';n.textContent=skins[i][0];b.appendChild(n);let r=document.createElement('small');r.textContent=skins[i][4];r.style.color=rarityColors[skins[i][4]];b.appendChild(r);let p=document.createElement('small');p.style.color='#53eaff';b.appendChild(p);b.onclick=()=>{previewIndex=i;$('preview').style.display='block';updatePreview()};$('collection').appendChild(b);cards.push({i,b,c,p})});
+[0,5,6,7,8].forEach(i=>{let b=document.createElement('button');b.style.padding='10px 2px';b.style.fontSize='10px';b.innerHTML=`<span class="swatch" style="--orb:${skins[i][1]}"></span>${skins[i][0]}`;b.onclick=()=>{equip(i);closePreview()};$('colors').appendChild(b);cards.push({i,b})});
+premium.forEach(i=>{let b=document.createElement('button');b.className='premium';let c=document.createElement('canvas');c.width=96;c.height=82;b.appendChild(c);let n=document.createElement('b');n.style.fontSize='11px';n.textContent=skins[i][0];b.appendChild(n);let r=document.createElement('small');r.textContent=skins[i][4];r.style.color=rarityColors[skins[i][4]];b.appendChild(r);let p=document.createElement('small');p.style.color='#53eaff';b.appendChild(p);b.onclick=()=>{previewIndex=i;$('preview').style.display='block';updatePreview()};$('collection').appendChild(b);cards.push({i,b,c,p})});
 function updatePreview(){if(previewIndex===null)return;let i=previewIndex,s=skins[i];$('rarity').textContent=s[4].toUpperCase();$('rarity').style.color=rarityColors[s[4]];$('previewname').textContent=s[0];$('description').textContent=s[5];$('buy').textContent=owned[i]?(skin===i?'EQUIPPED':'EQUIP SKIN'):'UNLOCK · '+s[3].toLocaleString()+' ENERGY';$('buy').disabled=skin===i||(!owned[i]&&energy<s[3]);$('balance').textContent='Your energy: '+energy.toLocaleString()+(!owned[i]&&energy<s[3]?' · Need '+(s[3]-energy)+' more':'')}
 function updateSkins(){cards.forEach(({i,b,p})=>{b.classList.toggle('active',i===skin);if(p)p.textContent=i===skin?'EQUIPPED':owned[i]?'OWNED':'⚡ '+skins[i][3].toLocaleString()});$('selected').textContent=skins[skin][0]+' · Selected';updatePreview()}
 function equip(i){if(!owned[i])return;skin=i;save();updateSkins();draw()}
